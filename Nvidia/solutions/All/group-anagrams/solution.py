@@ -5,15 +5,19 @@ LeetCode: https://leetcode.com/problems/group-anagrams
 """
 
 from __future__ import annotations
-
+from collections import defaultdict
 
 # ---------------------------------------------------------------------------
 # Attempt A (me)
 # ---------------------------------------------------------------------------
 def group_anagrams_attempt_a(strs: list[str]) -> list[list[str]]:
     """Solve Group Anagrams (Attempt A)."""
-    # TODO: implement
-    raise NotImplementedError
+    groups = defaultdict(list)
+    for s in strs:
+       key = "".join(sorted(s))
+       groups[key].append(s)
+
+    return list(groups.values())
 
 
 # ---------------------------------------------------------------------------
